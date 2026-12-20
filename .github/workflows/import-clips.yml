@@ -1,0 +1,27 @@
+name: Import Filmy Tambola videos
+on:
+  push:
+    paths:
+      - '.github/workflows/import-clips.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify the 90 published clips
+        shell: bash
+        run: |
+          set -euo pipefail
+          seq -w 1 90 | xargs -P 4 -I% curl -fsSL --retry 4 --max-time 120 'https://filmy-tambola-dh72.stillnote25.chatgpt.site/clips/%.mp4' -o 'clips/%.mp4'
+          cat clips/[0-9][0-9].mp4 | sha256sum | grep '^5c43ae6575b34e5ede0ff926449f7fd08012e15a050206877a48063d675bd8f8 '
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clips/[0-9][0-9].mp4
+          if ! git diff --cached --quiet; then
+            git commit -m "Add all 90 verified musical Tambola clips"
+            git push origin HEAD:main
+          fi
