@@ -1,0 +1,352 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Filmy Tambola</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff8ed;color:#321824;font:16px system-ui}header{border-bottom:2px solid;background:#fffdf7}nav,main{width:min(1160px,93%);margin:auto}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{min-height:84px}strong,h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.04em;margin:0}strong{font-size:29px;font-style:italic}strong i{color:#dc2059}button,a,input,select{font:inherit;color:inherit;border:1.6px solid #321824;background:#fffdf7;border-radius:11px;padding:11px 16px;min-width:0}button,a{cursor:pointer;font-weight:700;text-decoration:none}button:hover,a:hover{filter:brightness(.93)}button:disabled{opacity:.55;cursor:default}nav button{background:none;border-color:transparent}button.active,.dark{background:#321824;color:white;border-color:#321824}main{margin:30px auto}.hero,article{border:2px solid;border-radius:22px;box-shadow:3px 4px #321824;position:relative;overflow:hidden}.hero{background:#fa688b;padding:34px 4%;isolation:isolate}.hero svg{position:absolute;right:0;top:0;height:100%;width:54%;z-index:-1}h1{font-size:clamp(46px,5.4vw,78px);line-height:1.04;margin:18px 0 26px;max-width:64%}.tag{font-size:13px;letter-spacing:.13em;font-weight:850;text-transform:uppercase}.yellow{background:#ffdb59;box-shadow:2px 3px #321824;border:2px solid;padding:13px 23px}.cols{display:grid;grid-template-columns:1.85fr 1fr;gap:24px;margin-top:26px;align-items:start}article{background:#fffdf8;padding:25px}h2{font-size:30px}h3{font-size:23px}small,label{font-size:14px;font-weight:650}label{display:block;margin:18px 0 6px}input,select,.wide{width:100%}select{appearance:none;background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 20px center/6px 6px no-repeat,linear-gradient(135deg,currentColor 50%,transparent 50%) right 14px center/6px 6px no-repeat}.wide{margin-top:20px}.board{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:20px}.board button{padding:0;aspect-ratio:1;border:1px solid #dfcfc2;background:#fff5e6;font-weight:750}.board .hit,.hit{background:#ffdc67}.board .last{background:#f96388;border:2px solid}.pink{background:#ffe1ea}.stack{display:grid;gap:18px}.wrap{flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:15px}.grid div{border:1px solid #987d80;border-radius:6px;padding:12px 3px;text-align:center;overflow-wrap:any;font-weight:650}.grid small{display:block;color:#ad1849}.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:8px}.list button{text-align:left;font-size:14px}dialog{border-radius:18px;border:2px solid;padding:26px;width:min(440px,94%);color:inherit;background:#fffaf0}dialog::backdrop{background:#24111b99}p{line-height:1.5}.muted{color:#755e62;font-size:14px}.hero a{display:inline-block;margin-left:10px}footer{text-align:center;margin:32px 0}.ticket{break-inside:avoid}
+@media(max-width:800px){nav{flex-wrap:wrap;padding:12px 0}nav div{order:3;width:100%;display:flex;justify-content:space-around}nav button{padding:9px;font-size:14px}.cols{grid-template-columns:1fr}.hero svg{right:-12%;width:65%;opacity:.88}.hero{padding:25px 16px}h1{font-size:39px}.board{gap:4px}.board button{font-size:13px;border-radius:7px}article{padding:15px}h2{font-size:24px}.grid div{font-size:12px}.hero a,.yellow{font-size:14px;padding:10px}.hero a{margin-left:4px}strong{font-size:24px}}
+@media print{header,footer,main> :not(.tickets),.ticket button{display:none}main{width:100%;margin:0}.ticket{box-shadow:none;margin-bottom:14px;padding:12px}.tickets{display:block}.grid div{font-size:12px;padding:5px}}
+.choice{display:flex;gap:10px;align-items:center;border-bottom:1px solid #dbcac0;padding:13px 0}.choice label{margin:0;display:flex;align-items:center;gap:12px;font-size:17px;flex:1;cursor:pointer}.choice small{display:block;font-weight:400;margin-top:4px}.choice input[type=checkbox]{width:22px;height:22px;accent-color:#be1850;flex:none}.choice input[type=number]{width:78px}video{width:100%;max-height:58vh;background:#150c11;display:block;border-radius:14px}.playing{display:grid;grid-template-columns:2fr 3fr;gap:16px;align-items:center}.playing h1{font-size:clamp(32px,4vw,60px);max-width:100%}.playing svg{display:none}@media(max-width:700px){.playing{display:block}.playing video{margin-top:16px}.choice button{padding:5px}}
+ 
+.generator{display:flex;gap:16px;align-items:end;flex-wrap:wrap}.generator label{margin:0;flex:1;min-width:150px}.generator select,.generator input{margin-top:6px;font-size:16px}.generator button{min-height:48px}.generator .qty{flex:0 1 155px}
+.tickets,#sample{width:min(100%,940px);margin:auto}.ticket{background:linear-gradient(115deg,var(--ink),var(--mid));border:2px solid var(--ink);box-shadow:0 6px 14px #33122320;padding:0 1.6% 1%;color:white;border-radius:20px;print-color-adjust:exact;-webkit-print-color-adjust:exact;isolation:isolate}
+.scene{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1}.mast{position:relative;display:flex;align-items:center;justify-content:center;min-height:112px;text-align:center}.mast h3{font-size:clamp(25px,4vw,43px);font-style:italic;text-shadow:0 2px 3px #10163966;line-height:1.05}.mast .edition{text-transform:uppercase;font-size:13px;letter-spacing:.18em;font-weight:800;color:var(--gold)}.serial{position:absolute;right:1%;top:18%;background:var(--gold);border:2px solid white;color:var(--ink);padding:7px 14px;border-radius:30px;font-size:16px;font-weight:850}
+.ticket .grid{background:var(--tint);padding:7px;margin:0;border-radius:13px;gap:5px;box-shadow:0 0 0 2px #ffffffa6;grid-template-columns:repeat(5,minmax(0,1fr))}.ticket .grid div{display:flex;align-items:center;justify-content:center;flex-direction:column;background:#fff;border:1px solid color-mix(in srgb,var(--mid) 28%,white);min-height:84px;padding:7px 4px;color:var(--ink);line-height:1.18;font-size:16px}.ticket .grid small{border-radius:100px;background:var(--tint);color:var(--ink);padding:2px 8px;margin-bottom:4px;font-size:14px;font-weight:800}.trim{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);margin-top:8px;letter-spacing:.25em;font-size:16px}.trim:before,.trim:after{content:'';height:1px;background:currentColor;flex:1;opacity:.65}.previewtitle{margin:26px auto 10px;width:min(100%,940px)}.previewtitle button{font-size:14px}.motif{position:absolute;left:4%;font-size:48px;transform:rotate(-13deg);filter:drop-shadow(0 3px 2px #0002)}
+@media(max-width:640px){.mast{min-height:87px;padding:7px 0 25px}.serial{top:auto;right:auto;bottom:6px;padding:1px 8px;font-size:12px;border-width:1px}.mast .edition{font-size:10px}.ticket .grid{gap:2px;padding:3px}.ticket .grid div{font-size:clamp(10px,2.8vw,14px);padding:4px 2px;min-height:68px}.ticket .grid small{font-size:11px}.motif{font-size:27px;left:2%}.trim{margin:4px 0;font-size:12px}.previewtitle{flex-wrap:wrap}}
+@media print{@page{margin:10mm}.tickets{width:100%}.ticket{box-shadow:none;border-radius:10px;margin-bottom:6mm;padding:0 3mm 2mm;break-inside:avoid;page-break-inside:avoid}.mast{min-height:26mm;padding:0}.mast h3{font-size:24pt}.mast .edition{font-size:10pt}.serial{font-size:11pt;right:1%;top:15%;bottom:auto;padding:4px 10px}.ticket .grid div{min-height:20mm;font-size:10pt;padding:4px 3px}.ticket .grid small{font-size:9pt}.trim{font-size:10pt;margin-top:5px}.motif{font-size:33pt}}
+
+.hostbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}.hostbar div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.hostbar span{font-size:14px}.hostbar b{font-size:14px;letter-spacing:.09em;text-transform:uppercase}.hostbar button{font-size:14px;padding:9px 13px}
+body.audience{background:#21111e;color:#fff8ed}.audience header,.audience footer{display:none}.audience main{width:100%;margin:0;padding:2vh 2.4vw;min-height:100dvh;display:flex;flex-direction:column;gap:2vh}.audience strong{font-size:clamp(20px,2.2vw,44px)}.audience strong i{color:#ff83a2}.audience button{background:#452739;color:white;border-color:#83566c;font-size:clamp(13px,1.1vw,22px)}.audience button:hover{background:#62334e}.stage{flex:1;display:grid;place-items:center}.stage section{width:min(100%,134dvh)}.screen{position:relative;aspect-ratio:16/9;background:#110910;border-radius:1.4vw;overflow:hidden;display:grid;place-items:center}.screen video{position:absolute;inset:0;width:100%;height:100%;max-height:none;background:black}.screen .hero{width:100%;height:100%;color:#301725;display:flex;align-items:center;border:none;border-radius:0;box-shadow:none}.screen h2{font-size:clamp(26px,4vw,90px);max-width:55%;line-height:1.03}.now{text-align:center;margin-top:1.6vh}.now h1{font-size:clamp(22px,min(4.6vw,5.4vh),72px);margin:0;line-height:1.06;max-width:none}.audience #message{position:absolute;padding:12px;text-align:center;bottom:2%;background:#20101cef;border-radius:12px}.audience #message:empty{display:none}.audience .status{color:#ffd966;font-size:clamp(13px,1.2vw,24px)}@media(max-width:680px){.audience .row{flex-wrap:wrap}.audience button{padding:8px}.screen h2{font-size:8vw}.audience main{padding:2vh 4vw}}
+@media print{.hostbar{display:none}}
+.hostbar #remote[hidden]{display:none}.hero .reveal{margin:8px 0 0 12px;padding:14px 20px}.screen #posterTitle{overflow-wrap:anywhere;font-size:clamp(20px,min(4vw,7vh),86px)}@media(max-width:550px){.hero .reveal{margin-left:4px;padding:11px;font-size:14px}}#tabs{display:flex;flex-wrap:wrap}.entrants .row{border-top:1px solid #dbcbbe;padding:12px 0}.entrants{margin-top:20px}.entrants small{flex:1;text-align:right}.valid{color:#206347}.excluded{color:#a01f42}.entrants button{font-size:19px;padding:4px 10px}.pick{text-align:center;padding:32px 22px}.pick h2{font-size:clamp(38px,4vw,69px);margin:24px 0;overflow-wrap:anywhere}.tiebreak{grid-template-columns:1.35fr 1fr}@media(max-width:900px){.tiebreak{grid-template-columns:1fr}nav{flex-wrap:wrap}#tabs{order:3;width:100%;justify-content:center}#tabs button{padding:8px 6px}}</style>
+<header><nav><strong>♫ Filmy <i>Tambola</i></strong><div id=tabs></div><button onclick="help()">ⓘ How to play</button></nav></header><main></main><footer>Saved in this browser · <button onclick="resetGame()">Reset game</button></footer><dialog></dialog>
+<script>
+const songs="Tauba Tauba|Aaj Ki Raat|Kala Chashma|What Jhumka?|Badtameez Dil|Uyi Amma|Jhoome Jo Pathaan|Ghungroo|London Thumakda|Gallan Goodiyaan|Shararat|Aavan Jaavan|Taras|Thumkeshwari|Chaleya|Aayi Nai|Laal Peeli Akhiyaan|Sher Khul Gaye|Akhiyaan Gulaab|Teri Baaton Mein Aisa Uljha Jiya|Jamal Kudu|Sajni|Kesariya|Apna Bana Le|Param Sundari|Laal Pari|Morni Banke|Nashe Si Chadh Gayi|Kar Gayi Chull|The Breakup Song|Cutiepie|Saturday Saturday|Abhi Toh Party Shuru Hui Hai|Lungi Dance|Balam Pichkari|Dilliwaali Girlfriend|The Humma Song|Subha Hone Na De|Ainvayi Ainvayi|Desi Girl|Mauja Hi Mauja|Nagada Nagada|Aankh Marey|Sauda Khara Khara|High Heels Te Nachche|Jai Jai Shivshankar|Kamariya (Stree)|Zingaat|Tamma Tamma Again|Badri Ki Dulhania|Nachde Ne Saare|Sau Aasmaan|Sooraj Dooba Hain|Radha (Student of the Year)|Chittiyaan Kalaiyaan|Tune Maari Entriyaan|Malhari|Nagada Sang Dhol|Dholida|Chogada|Ude Dil Befikre|Bang Bang|Dhoom Again|Char Baj Gaye (Party Abhi Baaki Hai)|Ilahi|Senorita|Ik Junoon|Aal Izz Well|Kajra Re|Sadi Gali|Gal Mitthi Mitthi|Disco Deewane|Chaiyya Chaiyya|Kuch Kuch Hota Hai|Bole Chudiyan|You Are My Soniya|Maahi Ve|Pretty Woman|It’s the Time to Disco|Say Shava Shava|Dholi Taro Dhol Baaje|Tujhe Dekha To|Mehndi Laga Ke Rakhna|Pehla Nasha|Jumma Chumma De De|Om Shanti Om (Karz)|Khaike Paan Banaraswala|Bachna Ae Haseeno|Gulabi Aankhen|Dum Maro Dum".split('|')
+const $=s=>document.querySelector(s), ids=songs.map((_,i)=>i),num=i=>String(i+1).padStart(2,'0'),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let g=JSON.parse(localStorage.filmy90||'null')||{t:[],c:[],p:[['Early Five','5',1,[]],['Top Line','Top row',1,[]],['Middle Line','Middle row',1,[]],['Bottom Line','Bottom row',1,[]],['Full House','15',1,[]]]},page=0,view=false
+const save=()=>localStorage.filmy90=JSON.stringify(g),called=i=>g.c.includes(i),music=i=>'<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(songs[i]+' hindi song')+'">♫ YouTube ↗</a>'
+function pop(s){$('dialog').innerHTML=s+'<button class="wide" onclick="this.parentNode.close()">Close</button>';$('dialog').showModal()}
+function help(){pop('<h2>How to play</h2><p>1. Generate tickets and print or save them as PDF. Give each player one numbered ticket.</p><p>2. Choose prizes, rules and winner limits before the first draw.</p><p>3. Click Open display, then Select song. Press Show name to stop the video and reveal the title. The answer stays hidden when playback finishes. Players mark matching titles. Tap a board number to call a specific song.</p><p>4. Enter the ticket number and prize. Confirm a valid claim to record the winner.</p>Click Open display and move that window to a TV or projector using extended desktop. Use the same browser profile on one computer. Choose Full screen on the display. If prompted, press Play with sound there once. All 90 clips are included.')}
+const themes=[
+['New Year','241449','6145aa','ffe990','f0eaff','🎆','✦'],
+['Kite Festival','064267','008599','ffe276','ddf7ff','🪁','◆'],
+["Valentine's Day",'731036','cb3566','ffe5ce','ffe5ee','💞','♥'],
+['Holi','5c1463','d72171','ffed75','ffe9d8','🎨','✿'],
+['Janmashtami','073e54','0c7b76','ffdd76','ddf7ee','🦚','❈'],
+['Diwali','46154e','ad342c','ffe186','fff0cf','🪔','✧'],
+['Kiti Party','581a4c','a34383','ffdaea','fae5fa','🫖','♡'],
+['Christmas','093f37','09745a','ffdf99','e1f6eb','🎄','★'],
+['Navratri','4b165c','af204e','ffdc65','fff1c9','🥁','❖'],
+['Ganesh Chaturthi','76210f','b3400b','ffdf88','ffefd6','🪷','✿'],
+['Winter','0c2858','14658c','c4f6ff','dff4ff','','❄'],
+['Summer','075064','077e94','ffeb82','fff5cd','☀️','☼'],
+['Monsoon','152f59','4355a1','b9f3ff','e8efff','☔','☂'],
+['Spring','23462f','448055','ffe4ab','e9f7d9','🌸','✿'],
+['Autumn','52201c','a04720','ffdf9e','ffebd4','🍁','❦']]
+g.theme??=10
+g.themes??=g.t.map(()=>10)
+const winter=`<circle cx="137" cy="43" r="25" fill="#fff7cf"/><path fill="#7fb4d4" d="M0 95L55 32 105 88 181 41 255 109 0 126M664 120L740 53 812 97 885 49 960 100V126Z"/><path fill="#e3f6ff" d="M27 64L55 32 84 65 61 54 53 62 46 54ZM145 63L181 41 215 73 185 59 174 68 170 58ZM711 79L740 53 774 74 742 68 736 75 732 67ZM842 79L885 49 919 71 885 63 879 70 871 64Z"/><path d="M0 88Q91 121 170 96T340 121H0M580 125Q727 83 804 97T960 83V125" fill="#e9fbff"/>
+<g transform="translate(124 74)"><path fill="#844331" d="M0 10L22 -6 44 10V32H0Z"/><path stroke="#fff" stroke-width="7" d="M-5 13L22 -8 50 13"/><path fill="#ffc85a" d="M6 15H16V25H6ZM27 15H37V25H27Z"/></g>${[[14,1],[54,.8],[91,1.2],[190,.78],[218,.5],[746,.5],[783,.7],[821,.5],[909,.82],[950,1.1]].map(([x,s])=>`<g transform="translate(${x} 114) scale(${s})"><path fill="#0b425d" d="M-3 3V-10H-26L-13 -28H-21L-9 -45H-15L0 -72 15 -45H9L21 -28H13L26 -10H3V3Z"/><path fill="#dbfaff" d="M0 -72L12 -50 2 -55 -9 -51ZM-9 -45L-19 -30 -5 -36 4 -32ZM-13 -28L-24 -12 -9 -19 5 -14Z"/></g>`).join('')}`
+function scenery(id){
+let m=themes[id][6],special=id===10?winter:`<path d="M-5 56Q163 137 332 81M638 84Q803 137 974 52" fill="none" stroke="var(--gold)" stroke-width="2"/>${Array.from({length:26},(_,j)=>{let x=j<13?j*26:960-(j-13)*26,y;if(x>480)x=960-x;y=56+.49*x-.00125*x*x;return `<g transform="translate(${j<13?x:960-x},${y})"><path fill="${['#ff9368','#ffdc69','#64e4d9','#ff95be'][j%4]}" d="M-10 0H10L0 19Z"/></g>`}).join('')}<g fill="var(--gold)" font-size="40"><text x="155" y="72">${m}</text><text x="690" y="70">${m}</text></g>`
+return `<svg aria-hidden="true" class=scene viewBox="0 0 960 120" preserveAspectRatio="none"><g fill="#fff" opacity=".72">${Array.from({length:66},(_,i)=>`<circle cx="${(i*137+i*i*13)%960}" cy="${(i*31)%115}" r="${i%3+.7}"/>`).join('')}</g>${special}</svg>`}
+const scenes=themes.map((_,i)=>scenery(i))
+function ticket(a,i,id){
+let [name,ink,mid,gold,tint,icon,mark]=themes[id]
+return `<article class=ticket style="--ink:#${ink};--mid:#${mid};--gold:#${gold};--tint:#${tint}"><div class=mast>${scenes[id]}<span class=motif aria-hidden=true>${icon}</span><div><div class=edition>${mark} ${name} ${mark}</div><h3>Filmy Tambola</h3></div><span class=serial>${i<0?'Preview':'Ticket #'+(i+1)}</span></div><div class=grid>${a.map(j=>'<div><small>'+num(j)+'</small>'+songs[j]+'</div>').join('')}</div><div class=trim>${mark} ♫ ${mark} ♫ ${mark}</div></article>`}
+function preview(){return ticket([0,19,6,54,32,11,57,60,39,73,4,28,81,85,87],-1,g.theme)}
+function pickTheme(id){g.theme=id;save();$('#sample').innerHTML=preview()}
+function restyle(){if(confirm('Apply '+themes[g.theme][0]+' to all '+g.t.length+' tickets? Song positions and ticket numbers will stay the same.')){g.themes.fill(g.theme);save();render()}}
+function ticketsPage(){return `<article><h2>Tickets · ${g.t.length}</h2><p>Pick a theme for your next batch. Each ticket gets 15 songs and a unique number.</p><form class=generator onsubmit="event.preventDefault();generate(+this.qty.value);document.querySelector('.tickets .ticket:last-child')?.scrollIntoView({block:'center'})"><label>Ticket theme<select id=theme onchange="pickTheme(+this.value)">${themes.map(([name],i)=>'<option value="'+i+'" '+(g.theme===i?'selected':'')+'>'+name+'</option>').join('')}</select></label><label class=qty>Number of tickets<input type=number name=qty min=1 max=1000 value=10 required></label><button class=yellow>Generate tickets</button>${g.t.length?'<button class=dark type=button onclick="print()">Print / Save PDF</button>':''}</form></article><div class="row previewtitle"><h3>Theme preview</h3>${g.t.length?'<button onclick="restyle()">Apply theme to existing tickets</button>':''}</div><div id=sample>${preview()}</div>${g.t.length?'<div class="row previewtitle"><h3>Generated tickets</h3><button onclick="print()">Print / Save PDF</button></div>':''}<div class="stack tickets">${g.t.map((a,i)=>ticket(a,i,g.themes[i])).join('')}</div>`}
+function generate(n){let seen=new Set(g.t.map(key));while(n-->0){let a;do{let b=ids.slice();a=Array.from({length:15},()=>b.splice(Math.floor(Math.random()*b.length),1)[0])}while(seen.has(key(a)));seen.add(key(a));g.t.push(a);g.themes.push(g.theme)}save();render()}
+function key(a){return [...a].sort((x,y)=>x-y).join(',')}
+function draw(i){let pool=ids.filter(j=>!called(j));if(!pool.length||called(i))return;g.revealed=false;g.c.push(i??pool[Math.floor(Math.random()*pool.length)]);save();render();syncScreen()}
+function detail(i){pop('<h2>'+num(i)+' · '+songs[i]+'</h2><p>'+music(i)+'</p>'+(called(i)?'Called on draw '+(g.c.indexOf(i)+1):'<button class="dark wide" onclick="$(\'dialog\').close();draw('+i+')">Call this song</button>'))}
+const rules=['Top row','Middle row','Bottom row','Any row','Four corners',...Array.from({length:15},(_,i)=>String(i+1))]
+const presets=[
+['Unlucky','No songs marked after at least one draw'],
+['Early 4','Any four songs'],
+['Top Line','All five in the top row'],
+['Middle Line','All five in the middle row'],
+['Bottom Line','All five in the bottom row'],
+['Four Corners','First and last songs of the top and bottom rows'],
+['Crack Line','At least four in any one row'],
+['Frog Jump','All nine songs in columns 1, 3 and 5'],
+['Kangaroo Jump','All six songs in columns 2 and 4'],
+['Mini House','At least three in each row'],
+...['First','Second','Third','Fourth','Fifth'].map(x=>[x+' Full House','All 15 songs · distinct ticket, in prize order'])]
+if(!g.v2){
+let old=g.p
+g.p=presets.map(([name],i)=>{
+let p=old.find(a=>a[0]===name||i===10&&a[0]==='Full House')
+return [name,'@'+i,p?.[2]||1,p?.[3]||[],true]})
+for(let p of old)if(!g.p.some(q=>q[0]===p[0])&&p[0]!=='Full House'&&(p[0]!=='Early Five'||p[3].length))g.p.push([...p,p[0]!=='Early Five'||!!p[3].length])
+g.v2=true;if(!new URLSearchParams(location.search).has('display'))save()}
+function toggle(i,on){let p=g.p[i];if(!p[3].length)p[4]=on;save();render()}
+function checklist(){return g.p.map(([name,r,m,w,on],i)=>`<div class="choice"><label><input type=checkbox ${on?'checked':''} ${w.length?'disabled':''} onchange="toggle(${i},this.checked)"><span>${esc(name)}<small>${presets[i]?.[1]||(+r?'Any '+r+' songs':r)}${w.length?' · Won by #'+w.join(', #'):''}</small></span></label>${i>=10&&i<15?'1 winner':'<input type=number aria-label="Winner limit for '+esc(name)+'" min="'+Math.max(w.length,1)+'" value="'+m+'" onchange="if(this.value&&this.validity.valid){g.p['+i+'][2]=+this.value;save()}else render()">'}${i>=15&&!w.length?'<button onclick="g.p.splice('+i+',1);save();render()">Remove</button>':''}</div>`).join('')}
+function result(t,p){
+if(!t)return 'Ticket number not found.'
+if(!p||!p[4])return 'Choose an enabled prize.'
+let [name,r,max,w]=p,id=g.t.indexOf(t)+1
+if(w.includes(id))return 'Already awarded to this ticket.'
+if(w.length>=max)return 'All places for this prize are taken.'
+let a=t.map(i=>+called(i)),sum=b=>b.reduce((x,y)=>x+y,0),rows=[0,5,10].map(i=>sum(a.slice(i,i+5))),total=sum(a),k=r.startsWith('@')?Number(r.slice(1)):-1
+let corners=4-sum([a[0],a[4],a[10],a[14]])
+if(k===0)return !g.c.length?'Draw a song first.':total?'Invalid claim · This ticket has marked songs.':''
+if(k>=10){
+if(g.p.slice(10,15).some(q=>q[3].includes(id)))return 'This ticket has already won a full house.'
+let earlier=g.p.slice(10,k).find(q=>q[4]&&!q[3].length)
+if(earlier)return 'Award '+earlier[0]+' first.'
+}
+let left=k<0?(+r?+r-total:r==='Four corners'?corners:5-(r==='Any row'?Math.max(...rows):rows[rules.indexOf(r)])):
+k===1?4-total:k<=4?5-rows[k-2]:k===5?corners:k===6?4-Math.max(...rows):
+k<=8?a.filter((v,i)=>!v&&i%5%2===k-7).length:k===9?sum(rows.map(n=>Math.max(0,3-n))):15-total
+return left>0?'Invalid claim · '+left+' more required.':''}
+let clips=ids.map(()=>true),activeURL='',busy=false,notice=''
+async function readDeck(file){
+const bytes=async(offset,len)=>new DataView(await file.slice(offset,offset+len).arrayBuffer())
+const u=(v,i)=>v.getUint32(i,true),s=(v,i)=>v.getUint16(i,true)
+const tail=await bytes(Math.max(0,file.size-65557),65557)
+let end=tail.byteLength-22
+while(end>=0&&u(tail,end)!==0x06054b50)end--
+if(end<0)throw Error('Choose a valid, unencrypted .pptx file.')
+let offset=u(tail,end+16),size=u(tail,end+12)
+if(offset===4294967295||size>20000000)throw Error('Please use a smaller presentation under 4 GB.')
+let dir=await bytes(offset,size),entries=new Map(),decoder=new TextDecoder()
+for(let pos=0;pos<size;){
+if(u(dir,pos)!==0x02014b50)throw Error('Cannot read the PowerPoint directory.')
+let len=s(dir,pos+28),name=decoder.decode(new Uint8Array(dir.buffer,pos+46,len))
+entries.set(name,[u(dir,pos+42),u(dir,pos+20),s(dir,pos+10),u(dir,pos+24)])
+pos+=46+len+s(dir,pos+30)+s(dir,pos+32)}
+async function part(path,type='text/xml'){
+if(!entries.has(path))throw Error('Missing '+path+'. Check the embedded files.')
+let [start,len,method,full]=entries.get(path)
+if(type==='text/xml'&&full>8000000)throw Error('Oversized slide metadata.')
+let hdr=await bytes(start,30),p=start+30+s(hdr,26)+s(hdr,28)
+let blob=file.slice(p,p+len,type)
+if(method===0)return blob
+if(method!==8)throw Error('Unsupported compression.')
+return new Response(blob.stream().pipeThrough(new DecompressionStream('deflate-raw')),{headers:{'Content-Type':type}}).blob()}
+if(/\.zip$/i.test(file.name))return ids.map(i=>{
+let path='clips/'+num(i)+'.mp4'
+if(!entries.has(path))throw Error('Choose the Original Quality game ZIP containing clips/01.mp4 through clips/90.mp4.')
+let get=()=>part(path,'video/mp4');get.original=true;return get
+})
+async function xml(path,tag){let doc=new DOMParser().parseFromString(await (await part(path)).text(),'application/xml');return Array.from(doc.getElementsByTagNameNS('*',tag))}
+async function links(path){
+let loc=path.lastIndexOf('/')+1,items=await xml(path.slice(0,loc)+'_rels/'+path.slice(loc)+'.rels','Relationship')
+return new Map(items.filter(x=>x.getAttribute('TargetMode')!=='External').map(x=>[x.getAttribute('Id'),decodeURIComponent(new URL(x.getAttribute('Target'),'https://deck/'+path).pathname.slice(1))]))}
+let pres='ppt/presentation.xml',rels=await links(pres),slides=await xml(pres,'sldId')
+if(slides.length!==90)throw Error('Found '+slides.length+' slides. Use 90 slides with no cover.')
+let out=[]
+for(let [i,el] of slides.entries()){
+let path=rels.get(el.getAttribute('r:id')||Array.from(el.attributes).find(a=>a.localName==='id'&&a.namespaceURI)?.value)
+if(!path)throw Error('Check slide '+(i+1))
+let media=[...new Set([...(await links(path)).values()].filter(x=>/\.mp4$/i.test(x)&&entries.has(x)))]
+if(media.length!==1)throw Error('Slide '+(i+1)+' needs exactly one embedded MP4.')
+out.push(()=>part(media[0],'video/mp4'))}
+return out}
+async function loadVideos(files){
+if(!files.length)return
+busy=true;notice='Reading videos…';render()
+try{
+if(/\.(pptx|zip)$/i.test(files[0].name))clips=await readDeck(files[0])
+else{
+let next=clips.slice(),seen=new Set()
+for(let f of files){let i=Number(f.name.match(/^(\d{1,2})(?!\d)/)?.[1])-1
+if(!ids.includes(i)||seen.has(i))throw Error('Start each MP4 name with a distinct number from 01 to 90.')
+seen.add(i);next[i]=()=>f}
+clips=next}
+notice=clips.every(c=>c.original)?'Original quality active for all 90 videos.':'Videos ready. Return to Game to play.'}
+catch(e){notice='Import failed. '+e.message}
+busy=false;render();syncScreen()}
+function loader(){return `<article class=pink><h3>Dance videos · ${clips.filter(Boolean).length}/90</h3><p>All 90 videos are included at their source resolution. For maximum quality, select the Original Quality game ZIP below. It plays locally without uploading. You can also choose numbered MP4s or a 90-slide PowerPoint.</p><input aria-label="Load presentation or videos" type=file multiple accept=".zip,.pptx,.mp4" ${busy?'disabled':''} onchange="loadVideos(Array.from(this.files))"><p role=status>${esc(notice)}</p><small>Custom overrides last until refresh.</small><p><a style="display:inline-block" download="Song-order.txt" href="data:text/plain;charset=utf-8,${encodeURIComponent(songs.map((x,i)=>num(i)+'  '+x).join('\n'))}">Download song order</a></p></article>`}
+const audience=new URLSearchParams(location.search).has('display')
+const channel=location.protocol!=='file:'&&typeof BroadcastChannel!=='undefined'?new BroadcastChannel('filmy-portal-v2'):null
+let displayWin,seenAt=0,hasAudience=false,version=0,screenVersion=-1,screenCalls=[],playingState='',liveHost=false
+function send(msg){
+if(channel)channel.postMessage(msg)
+else{let win=audience?window.opener:displayWin;if(win&&!win.closed)win.postMessage({filmy:true,...msg},location.origin==='null'?'*':location.origin)}
+}
+function openScreen(){
+let url=new URL(location.href);url.search='?display=1';url.hash=''
+displayWin=window.open(url.href,'filmyAudience','popup,width=1280,height=800')
+if(!displayWin)pop('Allow pop-ups for this site, then click Open display again.')
+}
+function hostStatus(){
+let s=$('#connection');if(!s)return
+s.textContent=hasAudience?(playingState||'Display connected'):'Display offline'
+$('#remote').hidden=!hasAudience||!clips[g.c.at(-1)]||!!g.revealed
+}
+async function syncScreen(){
+let id=++version,i=g.c.at(-1),clip=clips[i]
+playingState='';hostStatus()
+send({type:'calls',calls:g.c.slice(-1),id,loading:!!clip,revealed:!!g.revealed,builtIn:clip===true,original:!!clip?.original})
+if(!clip||!hasAudience||clip===true||g.revealed)return
+try{let blob=await clip();if(id===version)send({type:'clip',blob,id})}
+catch{if(id===version)send({type:'failed',id})}
+}
+function revealName(){
+if(!g.c.length||g.revealed)return
+g.revealed=true;save();render();syncScreen()
+}
+function showCalls(calls,id,loading,revealed=false,builtIn=false,original=false){
+screenCalls=calls;screenVersion=id
+let i=calls.at(-1),n=calls.length
+let v=$('#movie');v.style.transform='';v.pause();v.removeAttribute('src');v.load();v.hidden=true;v.style.display='none'
+if(activeURL){URL.revokeObjectURL(activeURL);activeURL=''}
+$('#poster').style.display='flex';$('#posterTitle').textContent=!n?'Ready to play?':loading?'Loading…':'Filmy Tambola'
+$('#message').textContent=''
+
+$('#songName').textContent=n?'':'Waiting for the first song'
+if(n&&revealed){
+$('#posterTitle').textContent=i===21?'Sun Sajni':songs[i]
+$('#songName').textContent=i===21?'On your ticket · Sajni':''
+return
+}
+v.style.clipPath=''
+v.style.filter=''
+v.ontimeupdate=null
+if(n&&(builtIn||original)){
+ const trim={32:39,41:51,42:50,62:47,64:43,66:44,81:46,60:22}[i+1]
+ if(trim){
+  v.style.clipPath='inset(0 0 '+trim+'% 0)'
+  v.style.transform='translateY('+trim/2+'%)'
+  if(i===59)v.ontimeupdate=()=>{v.style.filter=v.currentTime>=15.85&&v.currentTime<19.85?'blur(22px)':''}
+ }
+ if(builtIn)startVideo('clips/'+num(i)+'.mp4')
+}
+
+
+
+}
+function startVideo(url){
+let v=$('#movie');v.src=url;v.hidden=false;v.style.display='block';$('#poster').style.display='none';control('play')
+}
+function screenStatus(s){send({type:'playback',status:s})}
+async function control(action){
+let v=$('#movie')
+if(!v.src)return
+if(action==='pause'){v.pause();return}
+if(action==='replay'||v.ended)v.currentTime=0;v.style.display='block';$('#poster').style.display='none'
+let url=v.src
+try{await v.play()}catch(e){if(v.src!==url||e.name==='AbortError')return
+if(e.name==='NotAllowedError'){$('#message').innerHTML='<button onclick="control(\'play\')">Play with sound</button>';screenStatus('Press Play on the display')}
+else clipFailed()}
+}
+function clipFailed(){$('#message').textContent='Video unavailable';screenStatus('Video unavailable · check the file in Songs')}
+function receive(m){
+if(!m)return
+if(audience){
+if(m.type==='host'){seenAt=Date.now();if(!liveHost){liveHost=true;send({type:'ready'})}return}
+if(m.type==='calls'){seenAt=Date.now();liveHost=true;showCalls(m.calls,m.id,m.loading,m.revealed,m.builtIn,m.original);return}
+if(m.type==='control'){control(m.action);return}
+if(m.id!==screenVersion)return
+if(m.type==='failed')clipFailed()
+if(m.type==='clip'){activeURL=URL.createObjectURL(m.blob);startVideo(activeURL)}
+}else{
+if(m.type==='ready'||m.type==='display'){seenAt=Date.now();let fresh=!hasAudience;hasAudience=true;if(fresh||m.type==='ready')syncScreen();hostStatus()}
+if(m.type==='playback'){playingState=m.status;hostStatus()}
+}}
+function heartbeat(){
+if(Date.now()-seenAt>8500){if(audience)liveHost=false;else{hasAudience=false;playingState=''}}
+if(audience){$('#live').textContent=liveHost?'Live':'Waiting for host';send({type:'display'})}
+else{hostStatus();send({type:'host'})}
+}
+function backToHost(){
+try{
+let parentWindow=window.opener
+if(parentWindow&&!parentWindow.closed&&parentWindow.location.origin===location.origin&&parentWindow.location.pathname===location.pathname&&!new URLSearchParams(parentWindow.location.search).has('display')){
+parentWindow.focus();window.close();return
+}
+}catch{}
+let url=new URL(location.href);url.searchParams.delete('display');location.assign(url.href)
+}
+function startPortals(){
+if(channel)channel.onmessage=e=>receive(e.data)
+else window.addEventListener('message',e=>{if(e.source===(audience?window.opener:displayWin)&&e.data?.filmy)receive(e.data)})
+if(audience){
+document.title='Player display · Filmy Tambola';document.body.className='audience'
+$('main').innerHTML=`<div class=row><strong>♫ Filmy <i>Tambola</i></strong><span id=live class=status>Waiting for host</span><div class=row><button onclick="backToHost()">Back to host</button><button id=full>Full screen</button></div></div>
+<div class=stage><section><div class=screen><div id=poster class=hero>${art}<h2 id=posterTitle></h2></div><video controls playsinline id=movie></video><div id=message></div></div>
+<div class=now><h1 id=songName></h1></div></section></div>`
+let v=$('#movie');v.onplaying=()=>{$('#message').textContent='';screenStatus('Playing on display')};v.onpause=()=>{if(v.src&&!v.ended)screenStatus('Paused')};v.onended=()=>{if(!v.src||!v.ended)return;v.style.display='none';$('#posterTitle').textContent='Know the song?';$('#poster').style.display='flex';screenStatus('Finished · name hidden')};v.onerror=()=>{if(v.src)clipFailed()}
+$('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('#full').textContent='Use F11 for full screen'}}
+document.onfullscreenchange=()=>$('#full').textContent=document.fullscreenElement?'Exit full screen':'Full screen'
+showCalls([],-1,false);send({type:'ready'})
+}else{
+document.title='Host portal · Filmy Tambola'
+$('main').insertAdjacentHTML('beforebegin','<section class="hostbar" style="width:min(1160px,93%);margin:20px auto 0"><div><b>Host portal</b><span id=connection>Display offline</span></div><div><div id=remote hidden style="display:contents"></div><button class=dark onclick="openScreen()">Open display</button></div></section>')
+$('#remote').removeAttribute('style')
+$('#remote').innerHTML=['Play','Pause','Replay'].map(x=>`<button onclick="send({type:'control',action:'${x.toLowerCase()}'})">${x}</button>`).join('')
+render()
+}
+heartbeat();setInterval(heartbeat,2000)
+}
+function tiePrize(){return g.p.find(p=>p[0]===g.tie?.name)}
+function eligibleTie(){const p=tiePrize();return (g.tie?.entries||[]).filter(n=>!result(g.t[n-1],p))}
+function startTie(i,n){
+ const p=g.p[i]
+ if(g.tie?.winner&&!g.tie.done){$('dialog').close();go(4);return}
+ if(!g.tie||g.tie.name!==p?.[0]||g.tie.done)g.tie={name:p?.[0]||'',entries:[]}
+ if(n&&!g.tie.entries.includes(n))g.tie.entries.push(n)
+ $('dialog').close();save();go(4)
+}
+function addTiedTickets(raw){
+ const tokens=raw.trim().split(/[\s,;]+/).filter(Boolean)
+ if(!tokens.length||tokens.some(x=>!/^#?\d+$/.test(x)||!Number.isSafeInteger(Number(x.replace('#','')))))return pop('Enter ticket numbers separated by spaces or commas.')
+ if(!tiePrize()||g.tie.winner)return
+ g.tie.entries=[...new Set([...g.tie.entries,...tokens.map(x=>Number(x.replace('#','')))])]
+ save();render()
+}
+function drawTie(){
+ const entrants=eligibleTie()
+ if(entrants.length<2||g.tie.winner)return
+ const size=entrants.length,limit=Math.floor(4294967296/size)*size,r=new Uint32Array(1)
+ do{crypto.getRandomValues(r)}while(r[0]>=limit)
+ g.tie.winner=entrants[r[0]%size];g.tie.pool=entrants
+ save();render()
+}
+function recordTie(){
+ const t=g.tie,p=tiePrize()
+ if(!t?.winner||t.done)return
+ const warning=result(g.t[t.winner-1],p)
+ if(warning)return pop(warning)
+ p[3].push(t.winner);t.done=true;save();render()
+}
+function clearTie(){
+ if(g.tie?.entries.length&&!g.tie.done&&!confirm('Clear this tie-breaker and any unrecorded draw?'))return
+ delete g.tie;save();render()
+}
+function tiePage(){
+ const t=g.tie,p=tiePrize(),won=t?.winner,done=t?.done,valid=won?t.pool:eligibleTie(),available=p&&p[4]&&p[3].length<p[2]
+ const options=g.p.map((q,i)=>q[4]&&q[3].length<q[2]?`<option value="${i}" ${q===p?'selected':''}>${esc(q[0])}</option>`:'').join('')
+ return `<div class="cols tiebreak"><article><div class="row wrap"><h2>Tie-breaker</h2>${t?'<button onclick="clearTie()">'+(done?'New draw':'Clear draw')+'</button>':''}</div>
+ <p>Choose the prize and add only the tickets claiming it. Each valid ticket gets one chance.</p>
+ ${won?'<h3>'+esc(t.name)+'</h3>':`<label for=tieSelect>Prize</label><select id=tieSelect onchange="startTie(+this.value)"><option disabled value="" ${!available?'selected':''}>Choose a prize</option>${options}</select>
+ ${!options?'<p>No prizes available. Check your prize settings.</p>':''}
+ <form onsubmit="event.preventDefault();addTiedTickets(this.numbers.value)"><label for=ties>Ticket numbers</label><div class=row><input id=ties name=numbers required placeholder="e.g. 4, 17, 23" ${available?'':'disabled'}><button class=dark ${available?'':'disabled'}>Add</button></div></form>`}
+ <div class=entrants>${(won?t.pool:t?.entries||[]).map(n=>{
+ const why=won?'':result(g.t[n-1],p)
+ return `<div class=row><b>Ticket #${n}</b><small class="${why?'excluded':'valid'}">${why?'Excluded · '+why:n===won?'Winner':'Valid'}</small>${won?'':`<button onclick="g.tie.entries=g.tie.entries.filter(x=>x!==${n});save();render()" aria-label="Remove ticket ${n}">×</button>`}</div>`
+ }).join('')}</div></article>
+ <article class="pink pick" aria-live=polite><span class=tag>${done?'Winner recorded':won?'Draw result':'Eligible tickets'}</span><h2>${won?'Ticket #'+won:valid.length}</h2>
+ ${won?`<p>${esc(t.name)} · Selected from ${valid.length} valid tickets</p>${done?'<button class="wide dark" onclick="go(0)">Back to game</button>':'<button class="wide yellow" onclick="recordTie()">Record winner</button>'}`:`<p>${valid.length<2?'Add at least two valid tickets for the same prize.':'One ticket will be selected at random. Confirm the result to award the prize.'}</p><button class="wide yellow" onclick="drawTie()" ${valid.length<2?'disabled':''}>Draw winner</button>`}</article></div>`
+}
+function check(n,i){let p=g.p[i],msg=result(g.t[n-1],p);pop(msg?'<h3>'+msg+'</h3>':'<h2>Valid claim!</h2><p>Ticket #'+n+' · '+esc(p[0])+'</p><button class="dark wide" onclick="award('+n+','+i+')">Record winner</button><button class=wide onclick="startTie('+i+','+n+')">Add to tie-breaker</button>')}
+function award(n,i){if(!result(g.t[n-1],g.p[i]))g.p[i][3].push(n);$('dialog').close();save();render()}
+function resetGame(){pop('<h2>Reset game?</h2><p>Clear calls and winners. Your prize settings will stay.</p><button class=wide onclick="restart(false)">Keep tickets</button><button class=wide onclick="restart(true)">Also delete tickets</button>')}
+function restart(del){delete g.tie;if(del){g.t=[];g.themes=[]};g.revealed=false;g.c=[];g.p.forEach(p=>p[3]=[]);$('dialog').close();save();go(0);syncScreen()}
+function go(i){page=i;render();scrollTo(0,0)}
+const art=`<svg viewBox="0 0 540 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g fill="#ffdc64" stroke="#321824" stroke-width="3"><path d="M48 130Q95 124 100 66Q105 124 152 130Q105 136 100 194Q95 136 48 130"/><path fill="white" d="M155 47q22-3 25-30q3 27 25 30q-22 3-25 30q-3-27-25-30"/><path d="M155 237l54-54 8 22 43-20-58 58-6-23z"/></g><g transform="translate(397 161) rotate(-18)"><circle r="180" fill="#231821"/>${Array.from({length:25},(_,i)=>'<circle fill="none" stroke="#594051" r="'+(77+i*4)+'"/>').join('')}<path d="M-170 0A170 170 0 0 1 -80 -150L-37 -70A79 79 0 0 0 -79 0M170 0A170 170 0 0 1 80 150L37 70A79 79 0 0 0 79 0" fill="#fff" opacity=".13"/><circle r="72" fill="#ffda56"/><circle r="60" fill="none" stroke="#321824" stroke-width="2"/><text text-anchor="middle" y="-19" font-size="23" font-family="Georgia" font-weight="bold" font-style="italic">Filmy</text><circle r="9" fill="#fa688b" stroke="#321824" stroke-width="4"/><text text-anchor="middle" y="37" font-size="14" letter-spacing="3">★ ★ ★</text></g><path fill="#fff9de" d="M450 48Q480 44 484 8Q488 44 518 48Q488 52 484 88Q480 52 450 48"/></svg>`
+function render(){
+$('#tabs').innerHTML=['Game','Tickets','Prizes','Songs','Tie-breaker'].map((x,i)=>`<button class="${i==page?'active':''}" onclick="go(${i})">${x}</button>`).join('')
+let n=g.c.length,l=g.c.at(-1),w=g.p.flatMap(p=>p[3].map(j=>'<p>'+esc(p[0])+' · Ticket #'+j+'</p>'))
+$('main').innerHTML=[
+()=>`<section class=hero><div>${art}<span class=tag>${n?'Song '+num(l)+' · Draw '+n:'★ Bollywood edition'}</span><h1>${n?songs[l]:'Ready to play?'}</h1><button class=yellow onclick="draw()" ${n===90?'disabled':''}>♫ &nbsp; ${n===90?'All songs called':'Select song'}</button>${n?`<button class="dark reveal" onclick="revealName()" ${g.revealed?'disabled':''}>${g.revealed?'Name shown':'Show name'}</button>`:''}</div></section>
+<div class=cols><div class=stack><article><div class=row><h2>Song board</h2><b>${n} / 90 called</b></div><div class=board>${ids.map(i=>`<button title="${songs[i]}" class="${i===l?'last':called(i)?'hit':''}" onclick="detail(${i})">${num(i)}</button>`).join('')}</div></article>${n?'<article><h2>Call history</h2>'+g.c.slice().reverse().map(i=>'<p>'+num(i)+' · '+songs[i]+'</p>').join('')+'</article>':''}</div>
+<div class=stack><article class=pink><h2>Check a claim</h2><form onsubmit="event.preventDefault();check(+this.ticket.value,+this.prize.value)"><label for=ticket>Ticket number</label><input id=ticket name=ticket type=number min=1 required placeholder="Enter ticket number"><label for=prize>Prize</label><select id=prize name=prize required><option value="">Select a prize</option>${g.p.map((p,i)=>!p[4]?'':'<option value="'+i+'">'+esc(p[0])+'</option>').join('')}</select><button class="dark wide">Verify claim</button></form><button class=wide onclick="go(4)">Open tie-breaker</button></article><article><h3>Game setup</h3><button class=wide onclick="go(1)">${g.t.length?g.t.length+' tickets':'Generate tickets'}</button><button class=wide onclick="go(2)">Manage prizes (${g.p.filter(p=>p[4]).length})</button><button class=wide onclick="go(3)">Dance videos · ${clips.filter(Boolean).length}/90</button></article>${w.length?'<article><h2>Winners</h2>'+w.join('')+'</article>':''}</div></div>`,
+ticketsPage,
+()=>`<div class=cols><article><h2>Prizes · ${g.p.filter(p=>p[4]).length} selected</h2><p>Tick the prizes to offer. Set winner limits on the right. Awarded prizes stay selected until reset.</p><button onclick="g.p.forEach(p=>p[4]=true);save();render()">Select all</button> <button onclick="g.p.forEach(p=>{if(!p[3].length)p[4]=false});save();render()">Clear selection</button>${checklist()}</article><article class=pink><h2>Add a prize</h2><form onsubmit="event.preventDefault();addPrize(this)"><label for=pn>Prize name</label><input id=pn placeholder="e.g. Lucky Seven" maxlength=60 required><label for=rule>Winning rule</label><select id=rule>${rules.map(r=>'<option value="'+r+'">'+(+r?'Any '+r+' songs':r)+'</option>').join('')}</select><label for=limit>Number of winners</label><input id=limit type=number min=1 value=1 required><button class="wide dark">Add prize</button></form></article></div>`,
+()=>`${loader()}<br><article><h2>All 90 songs</h2><p>Choose a title to open YouTube or call it manually.</p><div class=list>${ids.map(i=>`<button class="${called(i)?'hit':''}" onclick="detail(${i})">${num(i)} · ${songs[i]}</button>`).join('')}</div></article>`,tiePage][page]();hostStatus()}
+function addPrize(f){let name=f.querySelector('input').value.trim();if(!name||g.p.some(p=>p[0].toLowerCase()==name.toLowerCase()))return pop('Enter a unique prize name.');g.p.push([name,$('#rule').value,+$('#limit').value,[],true]);save();render()}
+startPortals()
+</script></html>
+
